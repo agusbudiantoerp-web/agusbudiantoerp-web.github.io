@@ -1,0 +1,52 @@
+name: Clone AgusBudianto repository
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/clone-agusbudianto.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: clone-agusbudianto
+  cancel-in-progress: false
+jobs:
+  clone:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout destination website
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Clone source repository
+        run: git clone --depth 1 https://github.com/agusbudiantoerp-web/AgusBudianto.git /tmp/AgusBudianto
+      - name: Copy all repository files while preserving website entry pages
+        run: |
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='.gitignore' --exclude='index.html' --exclude='business.html' --exclude='privacy-policy.html' --exclude='terms-of-service.html' --exclude='robots.txt' --exclude='sitemap.xml' /tmp/AgusBudianto/ ./
+          touch .nojekyll
+      - name: Refresh sitemap for copied HTML pages
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from xml.sax.saxutils import escape
+          base = "https://agusbudiantoerp-web.github.io"
+          files = sorted(p for p in Path(".").rglob("*.html") if ".git" not in p.parts and ".github" not in p.parts)
+          urls = [f"{base}/{p.as_posix()}" for p in files]
+          body = '<?xml version="1.0" encoding="UTF-8"?>\n'
+          body += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          body += ''.join(f'  <url><loc>{escape(u)}</loc></url>\n' for u in urls)
+          body += '</urlset>\n'
+          Path("sitemap.xml").write_text(body, encoding="utf-8")
+          print(f"Sitemap contains {len(urls)} HTML pages")
+          PY
+      - name: Commit cloned content
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Clone all AgusBudianto repository content into website"
+            git push
+          fi
