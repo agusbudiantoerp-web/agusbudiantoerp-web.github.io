@@ -26,16 +26,34 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
+          from urllib.parse import quote
           from xml.sax.saxutils import escape
+
           base = "https://agusbudiantoerp-web.github.io"
-          files = sorted(p for p in Path(".").rglob("*.html") if ".git" not in p.parts and ".github" not in p.parts and p.name.lower() != "404.html" and not p.name.lower().startswith("google"))
-          urls = [f"{base}/{p.as_posix()}" for p in files]
+          files = sorted(
+              p for p in Path(".").rglob("*.html")
+              if ".git" not in p.parts
+              and ".github" not in p.parts
+              and p.name.lower() != "404.html"
+              and not p.name.lower().startswith("google")
+          )
+
+          # Use the canonical root URL for the root index.html.
+          urls = {base + "/"}
+          for page in files:
+              relative_path = page.as_posix()
+              if relative_path == "index.html":
+                  continue
+              encoded_path = quote(relative_path, safe="/-._~")
+              urls.add(f"{base}/{encoded_path}")
+
+          ordered_urls = sorted(urls)
           body = '<?xml version="1.0" encoding="UTF-8"?>\n'
           body += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          body += ''.join(f'  <url><loc>{escape(u)}</loc></url>\n' for u in urls)
+          body += ''.join(f'  <url><loc>{escape(url)}</loc></url>\n' for url in ordered_urls)
           body += '</urlset>\n'
           Path("sitemap.xml").write_text(body, encoding="utf-8")
-          print(f"Sitemap contains {len(urls)} HTML pages")
+          print(f"Sitemap contains {len(ordered_urls)} unique canonical URLs")
           PY
       - name: Commit cloned content
         run: |
