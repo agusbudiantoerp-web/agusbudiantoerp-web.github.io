@@ -28,7 +28,7 @@ jobs:
           from pathlib import Path
           from xml.sax.saxutils import escape
           base = "https://agusbudiantoerp-web.github.io"
-          files = sorted(p for p in Path(".").rglob("*.html") if ".git" not in p.parts and ".github" not in p.parts)
+          files = sorted(p for p in Path(".").rglob("*.html") if ".git" not in p.parts and ".github" not in p.parts and p.name.lower() != "404.html" and not p.name.lower().startswith("google"))
           urls = [f"{base}/{p.as_posix()}" for p in files]
           body = '<?xml version="1.0" encoding="UTF-8"?>\n'
           body += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
