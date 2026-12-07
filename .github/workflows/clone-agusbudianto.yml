@@ -30,13 +30,26 @@ jobs:
           from xml.sax.saxutils import escape
 
           base = "https://agusbudiantoerp-web.github.io"
-          files = sorted(
+          candidates = [
               p for p in Path(".").rglob("*.html")
               if ".git" not in p.parts
               and ".github" not in p.parts
               and p.name.lower() != "404.html"
               and not p.name.lower().startswith("google")
-          )
+          ]
+
+          # If a punctuation-heavy filename has a clean hyphenated equivalent,
+          # keep only the clean URL in the sitemap. The original file remains published.
+          candidate_paths = {p.as_posix() for p in candidates}
+          files = []
+          for page in candidates:
+              clean_name = page.name.replace(":", "").replace(",", "")
+              clean_name = clean_name.replace("--", "-")
+              clean_path = (page.parent / clean_name).as_posix()
+              if (":" in page.name or "," in page.name) and clean_path in candidate_paths:
+                  continue
+              files.append(page)
+          files = sorted(files)
 
           # Use the canonical root URL for the root index.html.
           urls = {base + "/"}
