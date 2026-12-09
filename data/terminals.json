@@ -15,6 +15,11 @@
     "url": "https://ai-equity-research-terbaru.streamlit.app/"
   },
   {
+    "nama": "Macro & Global Intelligence",
+    "deskripsi": "Macro dashboard, commodities, global indices, FX monitor, news impact, economic calendar, AI reports & alerts, serta quantitative sensitivity. Modul independen di dalam Integrated Investment Intelligence Terminal.",
+    "url": "https://integrated-investment-intelligence.streamlit.app/"
+  },
+  {
     "nama": "Quant Terminal",
     "deskripsi": "Platform riset kuantitatif saham IDX dan USA: Yahoo Finance historical data, full-universe screener, strategy backtesting, walk-forward, portfolio analytics, Monte Carlo, stress testing, cross-sectional parameter optimisation, dan pairwise return correlation. Aplikasi interaktif berjalan di Streamlit Community Cloud; histori data perlu disinkronkan dan ketersediaan ticker mengikuti cakupan Yahoo Finance.",
     "url": "https://quant-terminal-intel.streamlit.app/"
