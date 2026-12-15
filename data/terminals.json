@@ -48,5 +48,10 @@
     "nama": "AI Contract Intelligence v3.2",
     "deskripsi": "Three-layer evidence-based contract review untuk EPC, konstruksi dan pertambangan. Memuat document intelligence, clause mapping, mapping confidence, deviation indicators, ekstraksi kewajiban/hak dan kontrol komersial seperti payment period, notice period, LD rate/cap, liability cap serta defects period. Hasil perlu diverifikasi reviewer dan bukan legal advice atau sertifikasi FIDIC.",
     "url": "https://planning-engine-v2-ulilabsyor89.streamlit.app/AI_Contract_Intelligence"
+  },
+  {
+    "nama": "Offshore RIG Engineering Workbench",
+    "deskripsi": "Platform engineering offshore berbasis Streamlit untuk project setup, input register, geometry builder, structural benchmarks, analisis beban, dan pipelay engineering. Kode aplikasi berada di repository offshore-rig-engineering pada branch audit/engineering-hardening. Deployment Streamlit Cloud belum dikonfirmasi; panel akan diaktifkan setelah URL aplikasi tersedia.",
+    "url": ""
   }
 ]
