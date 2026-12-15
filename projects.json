@@ -396,34 +396,5 @@
     "detail": "https://github.com/agusbudiantoerp-web/ulilabsyor89/tree/main/projects/planning-engine",
     "launch": "https://planning-engine-v2-ulilabsyor89.streamlit.app/AI_Contract_Intelligence",
     "files": []
-  },
-  {
-    "judul": "Offshore RIG Engineering Workbench",
-    "kategori": [
-      "Offshore Engineering",
-      "Structural Analysis",
-      "Pipelay",
-      "Aplikasi"
-    ],
-    "konteks": "Streamlit engineering workspace · offshore structures, jack-up and pipelay engineering",
-    "ringkas": "Integrated engineering workbench for project setup, geometry register, structural benchmarks, Morison loading, beam-load projection and pipelay engineering assistance.",
-    "hasil": [
-      "Project Setup & engineering input register",
-      "Geometry Builder with joint/member validation and section geometry calculations",
-      "Structural benchmarks for fixed-leg and jack-up reference cases",
-      "Member Morison loads, 3D tubular visualization and load-projection cross-checks",
-      "Pipelay Assistant with evidence and engineering-review caveats"
-    ],
-    "catatan": "Engineering decision-support prototype. Reference cases and demo inputs are illustrative; verify project-specific data, governing codes and independent engineering review. No design approval or fitness-for-purpose certification.",
-    "tech": [
-      "Python",
-      "Streamlit",
-      "NumPy",
-      "SciPy",
-      "Plotly",
-      "GitHub Actions"
-    ],
-    "detail": "offshore-rig-engineering.html",
-    "files": []
   }
 ]
